@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101f39">
+  <title>Project 4 · 图文检索</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/search.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <span class="brand">PROJECT 4</span>
+      <span class="gallery-count" id="gallery-count">正在连接本地模型</span>
+    </div>
+  </header>
+  <main class="shell">
+    <h1>图文双向检索</h1>
+    <p class="lede">用一句话寻找图片，或用一张图片查找已有描述。</p>
+    <div class="workspace">
+      <section class="query" aria-labelledby="query-heading">
+        <h2 id="query-heading">发起查询</h2>
+        <div class="switch" aria-label="检索方式">
+          <button class="mode" type="button" data-mode="text" aria-pressed="true">文搜图</button>
+          <button class="mode" type="button" data-mode="image" aria-pressed="false">图搜文</button>
+        </div>
+        <form id="search-form">
+          <div id="text-fields">
+            <label for="query-text">查询文字</label>
+            <textarea id="query-text" rows="3" maxlength="2000" placeholder="例如 a panda"></textarea>
+            <button class="example" type="button" id="example-text">填入示例：a panda</button>
+          </div>
+          <div id="image-fields" hidden>
+            <label for="query-image">查询图片</label>
+            <input id="query-image" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="file-hint">
+            <p class="hint" id="file-hint">JPEG、PNG 或 WebP，最大 8 MB。</p>
+            <div id="image-selection" hidden>
+              <img id="query-preview" alt="待检索图片">
+              <span id="image-name"></span>
+            </div>
+            <button class="example" type="button" id="example-image" disabled>使用熊猫示例图</button>
+          </div>
+          <div class="search-actions">
+            <label for="top-k">结果数
+              <select id="top-k">
+                <option value="1">1 条</option>
+                <option value="3" selected>3 条</option>
+                <option value="5">5 条</option>
+              </select>
+            </label>
+            <button class="primary" type="submit" id="search-button">开始检索</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="results" aria-labelledby="results-heading">
+        <div class="results-top">
+          <h2 id="results-heading">检索结果</h2>
+          <span>按余弦相似度排序</span>
+        </div>
+        <p class="status" id="status" role="status" aria-live="polite">输入文字或选择示例，查看图库里最匹配的记录。</p>
+        <div class="prompt" id="prompt">
+          <img src="/gallery/n24_017ea726-ccc3-5ace-840d-11dac408bbea.jpg" alt="课程图库中休息的大熊猫">
+          <span>课程图库示例 · 大熊猫</span>
+        </div>
+        <ol id="result-list" hidden></ol>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
