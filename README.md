@@ -18,7 +18,7 @@
 - `--check` 对齐教师 FP32 图文向量，输出双向对比损失，最后显示 `Passed 10/10 curated examples`。
 - 文搜图返回熊猫图片路径，图搜文返回描述成都大熊猫繁育研究基地的 caption 和对应新闻标题。
 
-## 现场网页演示
+## 网页演示
 
 1. 将本仓库的 web_app.py、requirements-web.txt 和整个 web/ 目录也放到教师目录根目录，结构与 test.py 平级。
 2. 在教师目录执行：
